@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ title or 'SIMS' }} | Tavul Traders</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <a href="{{ url_for('main.dashboard') }}" class="brand">Tavul SIMS</a>
+            {% if current_user.is_authenticated %}
+            <nav>
+                <a href="{{ url_for('main.dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('main.list_products') }}">Products</a>
+                <a href="{{ url_for('main.list_orders') }}">Orders</a>
+                <a href="{{ url_for('main.list_suppliers') }}">Suppliers</a>
+                <a href="{{ url_for('main.list_categories') }}">Categories</a>
+                <a href="{{ url_for('main.list_customers') }}">Customers</a>
+                <a href="{{ url_for('main.docs') }}">Docs</a>
+                {% if current_user.is_admin() %}
+                <a href="{{ url_for('admin.reports') }}">📊 Reports</a>
+                <a href="{{ url_for('admin.list_users') }}">User Management</a>
+                {% endif %}
+                <a href="{{ url_for('main.developers') }}">Developers</a>
+                <a href="{{ url_for('auth.logout') }}">Logout</a>
+            </nav>
+            {% endif %}
+        </div>
+    </header>
+    <main class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-grid">
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer">
+        <div class="container">
+            <p>SIMS | Tavul Traders &ndash; IT0303 Object Oriented Programming and Design</p>
+        </div>
+    </footer>
+</body>
+</html>

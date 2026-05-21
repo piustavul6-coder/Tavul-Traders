@@ -1,0 +1,204 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <h1>📊 Admin Reports & Analytics</h1>
+    <div style="display: flex; gap: 1rem;">
+        <a href="{{ url_for('admin.export_report') }}" class="btn btn-secondary" target="_blank">📥 Export as JSON</a>
+        <span style="color: #64748b; font-size: 0.9rem; align-self: center;">Generated: {{ report.generated_at }}</span>
+    </div>
+</div>
+
+<!-- Overview Statistics -->
+<section class="panel">
+    <h2>📈 System Overview</h2>
+    <div class="summary-grid">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">📦 Total Products</h3>
+            </div>
+            <p class="card-value">{{ report.total_products }}</p>
+            <div class="card-footer">Items in catalog</div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">🏭 Suppliers</h3>
+            </div>
+            <p class="card-value">{{ report.total_suppliers }}</p>
+            <div class="card-footer">Active suppliers</div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">📂 Categories</h3>
+            </div>
+            <p class="card-value">{{ report.total_categories }}</p>
+            <div class="card-footer">Product categories</div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">👥 Customers</h3>
+            </div>
+            <p class="card-value">{{ report.total_customers }}</p>
+            <div class="card-footer">Total customers</div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">👤 Users</h3>
+            </div>
+            <p class="card-value">{{ report.total_users }}</p>
+            <div class="card-footer">System users</div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">📊 Total Inventory</h3>
+            </div>
+            <p class="card-value">{{ report.total_inventory }}</p>
+            <div class="card-footer">Units in stock</div>
+        </div>
+    </div>
+</section>
+
+<!-- Inventory Status -->
+<section class="panel">
+    <h2>⚠️ Inventory Status</h2>
+    <div class="summary-grid">
+        <div class="card" style="border-left: 4px solid #ef4444;">
+            <div class="card-header">
+                <h3 class="card-title">Low Stock Items</h3>
+            </div>
+            <p class="card-value" style="color: #ef4444;">{{ report.low_stock_count }}</p>
+            <div class="card-footer">Items need reordering</div>
+        </div>
+
+        {% if report.low_stock_products %}
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Critical Items</h3>
+            </div>
+            <div style="margin-top: 0.5rem;">
+                {% for product in report.low_stock_products[:3] %}
+                <div style="padding: 0.5rem; margin-bottom: 0.3rem; background: #fef2f2; border-radius: 0.25rem; font-size: 0.9rem;">
+                    <strong>{{ product.name }}</strong>
+                    <br/>
+                    <small>Current: {{ product.quantity }} / Reorder: {{ product.reorder_level }}</small>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Orders Analytics -->
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(500px, 1fr)); gap: 2rem;">
+    <section class="panel">
+        <h2>📋 Orders Analytics</h2>
+        <div style="margin-top: 1rem;">
+            <div style="padding: 1rem; margin-bottom: 0.75rem; background: var(--light-bg); border-radius: 0.5rem;">
+                <strong style="color: var(--text-secondary);">Total Orders</strong>
+                <p style="font-size: 2rem; color: var(--primary-color); margin: 0.5rem 0 0 0;">{{ report.total_orders }}</p>
+            </div>
+            <div style="padding: 1rem; margin-bottom: 0.75rem; background: var(--light-bg); border-radius: 0.5rem;">
+                <strong style="color: var(--text-secondary);">Last 7 Days</strong>
+                <p style="font-size: 1.75rem; color: var(--info-color); margin: 0.5rem 0 0 0;">{{ report.orders_7_days }}</p>
+            </div>
+            <div style="padding: 1rem; background: var(--light-bg); border-radius: 0.5rem;">
+                <strong style="color: var(--text-secondary);">Last 30 Days</strong>
+                <p style="font-size: 1.75rem; color: var(--success-color); margin: 0.5rem 0 0 0;">{{ report.orders_30_days }}</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>💰 Revenue Analytics</h2>
+        <div style="margin-top: 1rem;">
+            <div style="padding: 1rem; margin-bottom: 0.75rem; background: var(--light-bg); border-radius: 0.5rem;">
+                <strong style="color: var(--text-secondary);">Total Revenue</strong>
+                <p style="font-size: 1.75rem; color: var(--success-color); margin: 0.5rem 0 0 0;">K {{ '{:.2f}'.format(report.total_revenue) }}</p>
+            </div>
+            <div style="padding: 1rem; margin-bottom: 0.75rem; background: var(--light-bg); border-radius: 0.5rem;">
+                <strong style="color: var(--text-secondary);">Last 7 Days</strong>
+                <p style="font-size: 1.5rem; color: var(--info-color); margin: 0.5rem 0 0 0;">K {{ '{:.2f}'.format(report.revenue_7_days) }}</p>
+            </div>
+            <div style="padding: 1rem; background: var(--light-bg); border-radius: 0.5rem;">
+                <strong style="color: var(--text-secondary);">Last 30 Days</strong>
+                <p style="font-size: 1.5rem; color: var(--primary-color); margin: 0.5rem 0 0 0;">K {{ '{:.2f}'.format(report.revenue_30_days) }}</p>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- Top Products -->
+{% if report.top_products %}
+<section class="panel">
+    <h2>🏆 Top Selling Products</h2>
+    <div class="table-responsive" style="margin-top: 1rem;">
+        <table>
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Product Name</th>
+                    <th>Unit Price</th>
+                    <th>Total Sold</th>
+                    <th>Revenue</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for product in report.top_products %}
+                <tr>
+                    <td>
+                        <span class="badge badge-primary">
+                            {% if loop.index == 1 %}🥇{% elif loop.index == 2 %}🥈{% elif loop.index == 3 %}🥉{% else %}{{ loop.index }}{% endif %}
+                        </span>
+                    </td>
+                    <td><strong>{{ product[0] }}</strong></td>
+                    <td>K {{ '{:.2f}'.format(product[1]) }}</td>
+                    <td>{{ product[2] }} units</td>
+                    <td>K {{ '{:.2f}'.format(product[1] * product[2]) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endif %}
+
+<!-- Recent Orders -->
+<section class="panel">
+    <h2>📝 Recent Orders (Latest 10)</h2>
+    <div class="table-responsive" style="margin-top: 1rem;">
+        <table>
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Date</th>
+                    <th>Items</th>
+                    <th>Status</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in report.recent_orders %}
+                <tr>
+                    <td><strong>#{{ order.id }}</strong></td>
+                    <td>{{ order.user.name }}</td>
+                    <td>{{ order.order_date.strftime('%Y-%m-%d %H:%M') }}</td>
+                    <td>{{ order.items|length }} item(s)</td>
+                    <td>
+                        <span class="badge badge-primary">{{ order.status }}</span>
+                    </td>
+                    <td>K {{ '{:.2f}'.format(order.total_amount) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+{% endblock %}

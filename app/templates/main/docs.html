@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>System Documentation</h1>
+<p>This page provides links to the assessment documentation for the Smart Inventory Management System.</p>
+<ul>
+    <li><a href="{{ url_for('static', filename='docs/documentation.pdf') }}" target="_blank">Download Project Documentation PDF</a></li>
+</ul>
+{% endblock %}

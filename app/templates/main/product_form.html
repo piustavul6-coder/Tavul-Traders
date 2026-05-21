@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="form-panel">
+    <h1>{{ title }}</h1>
+    <form method="post">
+        {{ form.hidden_tag() }}
+        <label>{{ form.name.label }}<br>{{ form.name(class='form-control') }}</label>
+        <label>{{ form.description.label }}<br>{{ form.description(class='form-control') }}</label>
+        <label>{{ form.price.label }}<br>{{ form.price(class='form-control') }}</label>
+        <label>{{ form.quantity.label }}<br>{{ form.quantity(class='form-control') }}</label>
+        <label>{{ form.reorder_level.label }}<br>{{ form.reorder_level(class='form-control') }}</label>
+        <label>{{ form.category_id.label }}<br>{{ form.category_id(class='form-control') }}</label>
+        <label>{{ form.supplier_id.label }}<br>{{ form.supplier_id(class='form-control') }}</label>
+        {{ form.submit(class='btn btn-primary') }}
+    </form>
+</div>
+{% endblock %}

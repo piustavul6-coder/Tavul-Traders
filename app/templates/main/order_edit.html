@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Edit Order #{{ order.id }}</h1>
+</div>
+
+<div class="form-panel">
+    <div class="form-group">
+        <label><strong>Order ID:</strong></label>
+        <p>{{ order.id }}</p>
+    </div>
+
+    <div class="form-group">
+        <label><strong>Customer:</strong></label>
+        <p>{{ order.user.name }}</p>
+    </div>
+
+    <div class="form-group">
+        <label><strong>Order Date:</strong></label>
+        <p>{{ order.order_date.strftime('%Y-%m-%d %H:%M:%S') }}</p>
+    </div>
+
+    <div class="form-group">
+        <label><strong>Total Amount:</strong></label>
+        <p>K {{ '{:.2f}'.format(order.total_amount) }}</p>
+    </div>
+
+    <div class="form-group">
+        <label><strong>Items:</strong></label>
+        <div class="table-responsive" style="margin-top: 0.5rem;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Quantity</th>
+                        <th>Unit Price</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in order.items %}
+                    <tr>
+                        <td>{{ item.product.name }}</td>
+                        <td>{{ item.quantity }}</td>
+                        <td>K {{ '{:.2f}'.format(item.price) }}</td>
+                        <td>K {{ '{:.2f}'.format(item.price * item.quantity) }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <form method="POST">
+        <div class="form-group">
+            <label for="status">Order Status:</label>
+            <select name="status" id="status" class="form-control" required>
+                <option value="pending" {% if order.status == 'pending' %}selected{% endif %}>Pending</option>
+                <option value="completed" {% if order.status == 'completed' %}selected{% endif %}>Completed</option>
+                <option value="cancelled" {% if order.status == 'cancelled' %}selected{% endif %}>Cancelled</option>
+            </select>
+        </div>
+
+        <div class="action-buttons">
+            <button type="submit" class="btn btn-success">Update Status</button>
+            <a href="{{ url_for('main.list_orders') }}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

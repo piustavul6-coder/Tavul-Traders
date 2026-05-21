@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Inventory Dashboard</h1>
+
+<div class="summary-grid">
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">📦 Products</h3>
+        </div>
+        <p class="card-value">{{ total_products }}</p>
+        <div class="card-footer">Total items in catalog</div>
+    </div>
+    
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">🏭 Suppliers</h3>
+        </div>
+        <p class="card-value">{{ total_suppliers }}</p>
+        <div class="card-footer">Active suppliers</div>
+    </div>
+    
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">📊 Total Stock</h3>
+        </div>
+        <p class="card-value">{{ total_inventory }}</p>
+        <div class="card-footer">Units in inventory</div>
+    </div>
+    
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">📋 Orders</h3>
+        </div>
+        <p class="card-value">{{ total_orders }}</p>
+        <div class="card-footer">Total orders processed</div>
+    </div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(500px, 1fr)); gap: 2rem;">
+    <section class="panel">
+        <h2>⚠️ Low Stock Alerts</h2>
+        {% if low_stock %}
+            <div style="margin-top: 1rem;">
+                {% for product in low_stock %}
+                    <div style="padding: 0.75rem; margin-bottom: 0.5rem; background: #fef2f2; border-left: 4px solid #ef4444; border-radius: 0.375rem;">
+                        <strong>{{ product.name }}</strong>
+                        <br/>
+                        <small style="color: #64748b;">Current: {{ product.quantity }} units (Reorder level: {{ product.reorder_level }})</small>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p style="color: #64748b; margin: 1rem 0;">✓ All items are well-stocked.</p>
+        {% endif %}
+    </section>
+
+    <section class="panel">
+        <h2>📝 Recent Orders</h2>
+        {% if orders %}
+            <div class="table-responsive" style="margin-top: 1rem;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Customer</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for order in orders %}
+                        <tr>
+                            <td><strong>#{{ order.id }}</strong></td>
+                            <td>{{ order.user.name }}</td>
+                            <td>{{ order.order_date.strftime('%Y-%m-%d %H:%M') }}</td>
+                            <td>
+                                <span class="badge badge-primary">{{ order.status }}</span>
+                            </td>
+                            <td>K {{ '{:.2f}'.format(order.total_amount) }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p style="color: #64748b; margin: 1rem 0;">No recent orders found.</p>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

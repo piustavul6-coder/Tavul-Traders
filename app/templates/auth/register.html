@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="form-panel">
+    <h1>Register New User</h1>
+    <form method="post">
+        {{ form.hidden_tag() }}
+        <label>{{ form.username.label }}<br>{{ form.username(class='form-control') }}</label>
+        <label>{{ form.name.label }}<br>{{ form.name(class='form-control') }}</label>
+        <label>{{ form.password.label }}<br>{{ form.password(class='form-control') }}</label>
+        <label>{{ form.confirm_password.label }}<br>{{ form.confirm_password(class='form-control') }}</label>
+        <label>{{ form.role.label }}<br>{{ form.role(class='form-control') }}</label>
+        {{ form.submit(class='btn btn-primary') }}
+    </form>
+    <p>Already registered? <a href="{{ url_for('auth.login') }}">Login here</a>.</p>
+</div>
+{% endblock %}

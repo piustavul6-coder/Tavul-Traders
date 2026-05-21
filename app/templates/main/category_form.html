@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="form-panel">
+    <h1>{{ title }}</h1>
+    <form method="post">
+        {{ form.hidden_tag() }}
+        <label>{{ form.name.label }}<br>{{ form.name(class='form-control') }}</label>
+        <label>{{ form.description.label }}<br>{{ form.description(class='form-control') }}</label>
+        {{ form.submit(class='btn btn-primary') }}
+    </form>
+</div>
+{% endblock %}

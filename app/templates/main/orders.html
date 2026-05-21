@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header">
+    <h1>Orders</h1>
+    <a class="btn btn-success" href="{{ url_for('main.create_order') }}">+ Create Order</a>
+</div>
+
+{% if orders %}
+<div class="table-responsive">
+    <table>
+        <thead>
+            <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Order Date</th>
+                <th>Items</th>
+                <th>Status</th>
+                <th>Total</th>
+                {% if current_user.is_admin() %}
+                <th>Actions</th>
+                {% endif %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in orders %}
+            <tr>
+                <td><strong>#{{ order.id }}</strong></td>
+                <td>{{ order.user.name }}</td>
+                <td>{{ order.order_date.strftime('%Y-%m-%d %H:%M') }}</td>
+                <td>
+                    <span class="badge badge-success">{{ order.items|length }} item(s)</span>
+                </td>
+                <td>
+                    <span class="badge badge-primary">{{ order.status }}</span>
+                </td>
+                <td><strong>K {{ '{:.2f}'.format(order.total_amount) }}</strong></td>
+                {% if current_user.is_admin() %}
+                <td>
+                    <div class="action-buttons">
+                        <a href="{{ url_for('main.edit_order', order_id=order.id) }}" class="btn btn-sm" style="background: #3b82f6;">Edit</a>
+                        <form method="POST" action="{{ url_for('main.delete_order', order_id=order.id) }}" style="display: inline;" onsubmit="return confirm('Are you sure? Stock will be restored.');">
+                            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                        </form>
+                    </div>
+                </td>
+                {% endif %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="empty-state">
+    <div class="empty-state-icon">📋</div>
+    <h3 class="empty-state-title">No Orders Found</h3>
+    <p class="empty-state-text">Start by creating your first order.</p>
+    <a href="{{ url_for('main.create_order') }}" class="btn btn-success">+ Create Order</a>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Development Team</h1>
+<p>Meet the Developer behind Tavul's Smart Inventory Management System (SIMS).</p>
+<div class="team-grid">
+    <article class="team-card">
+        <img src="{{ url_for('static', filename='images/developer.jpg') }}" alt="Developer profile" />
+        <h2>Lianne Tavul
+            
+        </h2>
+        <p>A full-stack developer responsible for Flask architecture, UI Design, database modeling, testing, and user management.</p>
+    </article>
+</div>
+{% endblock %}

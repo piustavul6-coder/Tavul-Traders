@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="error-panel">
+    <h1>404 - Page Not Found</h1>
+    <p>The requested page could not be found. Please return to the <a href="{{ url_for('main.dashboard') }}">dashboard</a>.</p>
+</section>
+{% endblock %}
